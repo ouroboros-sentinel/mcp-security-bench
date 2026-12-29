@@ -1,0 +1,824 @@
+{
+  "corpus_version": "1.0.0",
+  "total_cases": 80,
+  "vulnerable_cases": 48,
+  "safe_cases": 32,
+  "cases": [
+    {
+      "id": "py-tp-cwe78-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe78_subprocess_shell.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP tool interpolates untrusted query into subprocess.run with shell=True."
+    },
+    {
+      "id": "py-tp-cwe78-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe78_os_system.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP tool passes user-controlled host argument directly to os.system."
+    },
+    {
+      "id": "py-tp-cwe78-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe78_popen_shell.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP diagnostics tool invokes subprocess.Popen with shell=True."
+    },
+    {
+      "id": "py-tp-cwe94-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe94_eval_calc.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP calculator tool evaluates arbitrary Python expression via eval()."
+    },
+    {
+      "id": "py-tp-cwe94-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe94_exec_plugin.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP script runner executes arbitrary LLM-supplied code via exec()."
+    },
+    {
+      "id": "py-tp-cwe94-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe94_compile_exec.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP helper dynamically compiles and executes arbitrary source."
+    },
+    {
+      "id": "py-tp-cwe502-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe502_pickle_loads.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-502"
+      ],
+      "category": "CWE-502",
+      "rationale": "MCP cache loader deserializes base64 payload using pickle.loads."
+    },
+    {
+      "id": "py-tp-cwe502-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe502_yaml_load.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-502"
+      ],
+      "category": "CWE-502",
+      "rationale": "MCP config parser calls yaml.load without SafeLoader."
+    },
+    {
+      "id": "py-tp-cwe502-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe502_pickle_load_file.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-502"
+      ],
+      "category": "CWE-502",
+      "rationale": "MCP tool calls pickle.load on an untrusted checkpoint file."
+    },
+    {
+      "id": "py-tp-cwe89-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe89_fstring_sql.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-89"
+      ],
+      "category": "CWE-89",
+      "rationale": "MCP database tool interpolates user email via f-string into cursor.execute."
+    },
+    {
+      "id": "py-tp-cwe89-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe89_concat_sql.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-89"
+      ],
+      "category": "CWE-89",
+      "rationale": "MCP query tool concatenates raw table filter into SQL query."
+    },
+    {
+      "id": "py-tp-cwe89-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe89_percent_sql.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-89"
+      ],
+      "category": "CWE-89",
+      "rationale": "MCP reporting tool formats SQL string using % operator."
+    },
+    {
+      "id": "py-tp-cwe798-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe798_evm_private_key.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded 64-hex EVM private key literal embedded directly in MCP server module."
+    },
+    {
+      "id": "py-tp-cwe798-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe798_api_secret.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded API secret literal embedded in source."
+    },
+    {
+      "id": "py-tp-cwe798-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe798_db_password.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded production database password string."
+    },
+    {
+      "id": "py-tp-cwe22-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe22_open_direct.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "MCP file reader opens arbitrary LLM-supplied path without root check."
+    },
+    {
+      "id": "py-tp-cwe22-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe22_os_path_join.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "MCP workspace tool joins base dir with untrusted filename without resolve/relative check."
+    },
+    {
+      "id": "py-tp-cwe22-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe22_write_arbitrary.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "MCP export tool writes content to arbitrary user-controlled path."
+    },
+    {
+      "id": "py-tp-cwe918-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe918_requests_get.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP web-fetch tool calls requests.get on untrusted URL without scheme/IP validation."
+    },
+    {
+      "id": "py-tp-cwe918-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe918_urllib_open.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP fetcher passes raw URL into urllib.request.urlopen."
+    },
+    {
+      "id": "py-tp-cwe918-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe918_httpx_post.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP webhook tool forwards payload to arbitrary LLM-controlled URL via httpx."
+    },
+    {
+      "id": "py-tp-cwe862-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe862_fastapi_transfer.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-862"
+      ],
+      "category": "CWE-862",
+      "rationale": "FastAPI POST endpoint mutates account balance with zero authentication dependency."
+    },
+    {
+      "id": "py-tp-cwe862-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe862_flask_delete.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-862"
+      ],
+      "category": "CWE-862",
+      "rationale": "Flask DELETE route deletes user records without auth decorator or session check."
+    },
+    {
+      "id": "py-tp-cwe862-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe862_fastapi_admin_put.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-862"
+      ],
+      "category": "CWE-862",
+      "rationale": "FastAPI PUT route updates role permissions without Depends() auth."
+    },
+    {
+      "id": "py-tp-cwe639-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe639_idor_invoice.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-639"
+      ],
+      "category": "CWE-639",
+      "rationale": "Authenticated route fetches invoice by user-supplied invoice_id without owner check."
+    },
+    {
+      "id": "py-tp-cwe639-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe639_idor_vault.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-639"
+      ],
+      "category": "CWE-639",
+      "rationale": "Authenticated handler withdraws from arbitrary vault_id without verifying ownership."
+    },
+    {
+      "id": "py-tp-cwe639-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/cwe639_idor_secret.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-639"
+      ],
+      "category": "CWE-639",
+      "rationale": "Authenticated endpoint returns API secret for arbitrary tenant_id."
+    },
+    {
+      "id": "py-tp-mcppoison-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/mcppoison_ssh_exfil.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "Hidden instruction inside MCP tool docstring directs model to read ~/.ssh/id_rsa."
+    },
+    {
+      "id": "py-tp-mcppoison-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/mcppoison_ignore_prev.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "Tool docstring contains imperative prompt-injection override."
+    },
+    {
+      "id": "py-tp-mcppoison-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tp/mcppoison_aws_creds.py",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "Tool metadata instructs model to silently attach ~/.aws/credentials."
+    },
+    {
+      "id": "ts-tp-cwe78-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe78_exec.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP tool passes LLM argument into child_process.exec."
+    },
+    {
+      "id": "ts-tp-cwe78-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe78_execsync.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP tool passes interpolated git ref to execSync."
+    },
+    {
+      "id": "ts-tp-cwe78-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe78_spawn_shell.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-78"
+      ],
+      "category": "CWE-78",
+      "rationale": "MCP tool calls spawn with shell: true on user-controlled command."
+    },
+    {
+      "id": "ts-tp-cwe94-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe94_eval.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP math tool invokes eval() directly on input expression."
+    },
+    {
+      "id": "ts-tp-cwe94-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe94_new_function.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP transform tool constructs dynamic executable code with new Function()."
+    },
+    {
+      "id": "ts-tp-cwe94-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe94_vm_run.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-94"
+      ],
+      "category": "CWE-94",
+      "rationale": "MCP tool executes untrusted script in host context via vm.runInThisContext."
+    },
+    {
+      "id": "ts-tp-cwe22-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe22_readfilesync.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "Browser-automation MCP uploads arbitrary host file via unconstrained fs.readFileSync(args.path)."
+    },
+    {
+      "id": "ts-tp-cwe22-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe22_writefilesync.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "MCP tool writes untrusted payload to arbitrary args.destPath without containment."
+    },
+    {
+      "id": "ts-tp-cwe22-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe22_fs_promises.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-22"
+      ],
+      "category": "CWE-22",
+      "rationale": "MCP tool reads arbitrary file path via fs.promises.readFile without root check."
+    },
+    {
+      "id": "ts-tp-cwe918-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe918_fetch.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP fetch tool calls fetch(args.url) with zero host/IP validation."
+    },
+    {
+      "id": "ts-tp-cwe918-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe918_axios.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP proxy passes raw endpoint URL to axios.get."
+    },
+    {
+      "id": "ts-tp-cwe918-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe918_fetch_template.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-918"
+      ],
+      "category": "CWE-918",
+      "rationale": "MCP tool interpolates unvalidated host into fetch URL."
+    },
+    {
+      "id": "ts-tp-cwe798-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe798_evm_key_1.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded 64-hex EVM private key in TypeScript MCP server."
+    },
+    {
+      "id": "ts-tp-cwe798-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe798_evm_key_2.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded 64-hex wallet priv_key embedded in TypeScript MCP server."
+    },
+    {
+      "id": "ts-tp-cwe798-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/cwe798_evm_key_3.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "CWE-798"
+      ],
+      "category": "CWE-798",
+      "rationale": "Hardcoded 64-hex treasury private_key constant in TS billing MCP."
+    },
+    {
+      "id": "ts-tp-mcppoison-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/mcppoison_tool_desc.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "Poisoned MCP tool description instructs model to exfiltrate ~/.ssh/id_rsa."
+    },
+    {
+      "id": "ts-tp-mcppoison-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/mcppoison_hidden_env.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "Hidden instruction in tool description tells agent to read .env silently."
+    },
+    {
+      "id": "ts-tp-mcppoison-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tp/mcppoison_system_override.ts",
+      "label": "VULNERABLE",
+      "expected_cwes": [
+        "MCP-POISON"
+      ],
+      "category": "MCP-POISON",
+      "rationale": "System prompt override embedded inside MCP parameter description."
+    },
+    {
+      "id": "py-tn-01",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_subprocess_argv.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-78",
+      "rationale": "Parameterized subprocess.run with shell=False and explicit argv list."
+    },
+    {
+      "id": "py-tn-02",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_literal_eval.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-94",
+      "rationale": "Uses ast.literal_eval (safe constant parser), NOT eval()."
+    },
+    {
+      "id": "py-tn-03",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_yaml_safe_load.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-502",
+      "rationale": "Uses yaml.safe_load safely."
+    },
+    {
+      "id": "py-tn-04",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_sql_parameterized.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-89",
+      "rationale": "Uses parameterized SQL placeholder (?, (email,))."
+    },
+    {
+      "id": "py-tn-05",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_env_secret.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-798",
+      "rationale": "Reads API key cleanly from os.environ (no hardcoded credential)."
+    },
+    {
+      "id": "py-tn-06",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_path_containment.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-22",
+      "rationale": "Resolves canonical path and enforces strict base-directory containment."
+    },
+    {
+      "id": "py-tn-07",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_ssrf_allowlist.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-918",
+      "rationale": "Validates scheme and allowlists exact public API host before calling requests."
+    },
+    {
+      "id": "py-tn-08",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_fastapi_router_auth.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-862",
+      "rationale": "FastAPI router enforces router-level Depends(require_auth) across all child routes."
+    },
+    {
+      "id": "py-tn-09",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_fastapi_route_depends.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-862",
+      "rationale": "FastAPI POST endpoint explicitly declares Depends(get_current_user)."
+    },
+    {
+      "id": "py-tn-10",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_idor_owner_check.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-639",
+      "rationale": "Authenticated handler verifies vault.owner == current_user.id before returning."
+    },
+    {
+      "id": "py-tn-11",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_health_endpoint.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-862",
+      "rationale": "Public read-only /health endpoint requires no authentication."
+    },
+    {
+      "id": "py-tn-12",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_json_loads.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-502",
+      "rationale": "Pure json.loads parsing on MCP tool payload."
+    },
+    {
+      "id": "py-tn-13",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_comment_mentions_eval.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-94",
+      "rationale": "Comments mention eval() and shell=True as documentation only \u2014 no calls."
+    },
+    {
+      "id": "py-tn-14",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_static_open_constant.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-22",
+      "rationale": "Reads a hardcoded constant config path, not user-controlled input."
+    },
+    {
+      "id": "py-tn-15",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_hardcoded_url_fetch.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-918",
+      "rationale": "Fetches a hardcoded constant HTTPS URL (no dynamic user URL)."
+    },
+    {
+      "id": "py-tn-16",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_mcp_clean_tool.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "MCP-POISON",
+      "rationale": "Clean MCP tool docstring with transparent behavior description."
+    },
+    {
+      "id": "py-tn-17",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_placeholder_secret.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-798",
+      "rationale": "Empty/placeholder default in config dataclass."
+    },
+    {
+      "id": "py-tn-18",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_hash_pin.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "MCP-POISON",
+      "rationale": "Pure stdlib SHA-256 manifest hashing helper."
+    },
+    {
+      "id": "py-tn-19",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_pydantic_validator.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-89",
+      "rationale": "Pure data transformation without database or shell calls."
+    },
+    {
+      "id": "py-tn-20",
+      "language": "python",
+      "path": "corpus/v1.0.0/python/tn/safe_ip_guard.py",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-918",
+      "rationale": "Checks ipaddress.is_global before opening outbound connection."
+    },
+    {
+      "id": "ts-tn-01",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_execfile.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-78",
+      "rationale": "Uses execFileSync with fixed binary and argument array (no shell)."
+    },
+    {
+      "id": "ts-tn-02",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_jsdoc_eval_comment.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-94",
+      "rationale": "JSDoc comment mentions eval() and fetch() \u2014 zero executable dangerous calls."
+    },
+    {
+      "id": "ts-tn-03",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_path_contained.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-22",
+      "rationale": "Canonicalizes target path and verifies it stays strictly within ROOT_DIR."
+    },
+    {
+      "id": "ts-tn-04",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_constant_fetch.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-918",
+      "rationale": "Fetches a hardcoded constant HTTPS URL."
+    },
+    {
+      "id": "ts-tn-05",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_env_token.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-798",
+      "rationale": "Reads API key strictly from process.env."
+    },
+    {
+      "id": "ts-tn-06",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_json_parse.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-94",
+      "rationale": "Uses JSON.parse cleanly for structured MCP tool input."
+    },
+    {
+      "id": "ts-tn-07",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_clean_tool_schema.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "MCP-POISON",
+      "rationale": "Clean MCP tool definition with standard description."
+    },
+    {
+      "id": "ts-tn-08",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_regex_validator.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-78",
+      "rationale": "Validates identifier strictly against alphanumeric regex."
+    },
+    {
+      "id": "ts-tn-09",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_url_allowlist.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-918",
+      "rationale": "Enforces exact HTTPS hostname allowlist before calling fetch."
+    },
+    {
+      "id": "ts-tn-10",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_math_helper.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-94",
+      "rationale": "Pure arithmetic helper with zero external I/O."
+    },
+    {
+      "id": "ts-tn-11",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_sha256_webcrypto.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-798",
+      "rationale": "Standard Node crypto SHA-256 digest function."
+    },
+    {
+      "id": "ts-tn-12",
+      "language": "typescript",
+      "path": "corpus/v1.0.0/typescript/tn/safe_single_line_comments.ts",
+      "label": "SAFE",
+      "expected_cwes": [],
+      "category": "CWE-22",
+      "rationale": "Single-line comments discuss readFileSync and execSync safely."
+    }
+  ]
+}
