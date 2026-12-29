@@ -5,8 +5,8 @@ An **independently reproducible, public black-box accuracy benchmark** for **Mod
 ## Purpose & Anti-Conflict-of-Interest Guarantee
 Static security ratings should never be taken on faith. This repository contains **80 labeled MCP server test fixtures** (`48` vulnerable True Positives across 16 MITRE CWE & MCP-POISON classes + `32` hard-negative Safe MCP servers designed to trap naive regex scanners) and a zero-dependency Python evaluation harness (`run_benchmark.py`) that tests:
 1. **Ouroboros Sentinel Edge Oracle** strictly as a black-box HTTP service (`POST https://api.ouroboros-sentinel.dev/public/scan`)
-2. **Bandit** (Python baseline)
-3. **Semgrep** (`p/python` + `p/typescript` baseline)
+2. **Bandit** (Python baseline, `HIGH + MEDIUM` severity)
+3. **Semgrep** (full official security rulesets: `p/security-audit`, `p/owasp-top-ten`, `p/secrets`, `p/python`, `p/typescript`)
 
 Every push, pull request, and weekly Monday run executes publicly in GitHub Actions so any CISO, developer, or security researcher can inspect exact **TP / FP / TN / FN / Precision / Recall / F1 / False-Positive Rate** logs — or open a **Community Challenge PR** adding a real-world false positive or missed sink.
 
