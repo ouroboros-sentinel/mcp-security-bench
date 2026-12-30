@@ -56,23 +56,31 @@ def scan_ouroboros_edge(code: str) -> tuple[bool, list[str], float, str, str]:
         },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        ms = round((time.perf_counter() - t0) * 1000, 1)
-        audit = data.get("audit") or {}
-        eng_ver = str(data.get("engine_version") or data.get("version") or "edge")
-        findings = audit.get("findings") or []
-        blocking = [
-            str(f.get("cwe_id", "")).upper()
-            for f in findings
-            if str(f.get("severity", "")).upper() in ("CRITICAL", "HIGH")
-        ]
-        flagged = bool(blocking) or (not bool(audit.get("passed", True)) and any(str(f.get("cwe_id", "")).startswith(("CWE-", "MCP-")) for f in findings))
-        return flagged, sorted(set(blocking)), ms, "", eng_ver
-    except Exception as exc:
-        ms = round((time.perf_counter() - t0) * 1000, 1)
-        return False, [], ms, str(exc), "unknown"
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                if resp.status != 200:
+                    raise RuntimeError(f"HTTP {resp.status} from Edge scanner")
+                data = json.loads(resp.read().decode("utf-8"))
+            if not isinstance(data, dict) or not isinstance(data.get("audit"), dict):
+                raise RuntimeError("Malformed Edge scanner response: missing 'audit' object")
+            ms = round((time.perf_counter() - t0) * 1000, 1)
+            audit = data["audit"]
+            eng_ver = str(data.get("engine_version") or data.get("version") or "edge")
+            findings = audit.get("findings") or []
+            blocking = [
+                str(f.get("cwe_id", "")).upper()
+                for f in findings
+                if str(f.get("severity", "")).upper() in ("CRITICAL", "HIGH")
+            ]
+            flagged = bool(blocking) or (not bool(audit.get("passed", True)) and any(str(f.get("cwe_id", "")).startswith(("CWE-", "MCP-")) for f in findings))
+            return flagged, sorted(set(blocking)), ms, "", eng_ver
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(1.0)
+    raise RuntimeError(f"Black-box scan request failed for fixture (failing closed): {last_exc}")
 
 
 def run_bandit_python(gt: dict) -> dict | None:
