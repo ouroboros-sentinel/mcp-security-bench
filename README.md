@@ -27,3 +27,12 @@ python run_benchmark.py
 - **Signed Revocation Registry:** https://ouroboros-sentinel.dev/.well-known/revocations.json
 
 *License: MIT for the benchmark corpus and evaluation harness only. The Ouroboros Sentinel scanning engine and Edge Oracle remain Proprietary Software (Copyright (c) 2026 Ouroboros Sentinel. All Rights Reserved).*
+
+---
+
+## Independent Supply-Chain Verification & Adversarial Challenges
+
+- **Submit an Adversarial Fixture PR:** Found a false positive or a bypass against our 16 deterministic rules? Open a PR adding a labeled fixture to `fixtures/` — GitHub Actions will score it publicly against Ouroboros Sentinel, Bandit, and Semgrep.
+- **Neutral Third-Party Verification:** [OpenSSF Scorecard `7.0/10`](https://scorecard.dev/viewer/?uri=github.com/nedjmekqr/ouroboros-sentinel) · [GitHub CodeQL (Python)](https://github.com/nedjmekqr/ouroboros-sentinel/actions/workflows/codeql.yml) · [CycloneDX 1.5 SBOM (`0` runtime deps)](https://github.com/nedjmekqr/ouroboros-sentinel/blob/main/sbom.cdx.json) · [Air-Gapped Offline DSSE Verifier (`docs/verify_offline.py`)](https://github.com/nedjmekqr/ouroboros-sentinel/blob/main/docs/verify_offline.py).
+
+*Vetting 10–25 MCP servers for enterprise rollout? We run 30-day Controlled Technical Pilots (`security@ouroboros-sentinel.dev` — first 2 public repos audited free).*
